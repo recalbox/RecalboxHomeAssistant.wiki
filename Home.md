@@ -32,11 +32,11 @@ This repository allows you to integrate Recalbox in your Home Assistant :
 ## Requirements
 
 - You should have a `Recalbox` available.  
-  Tested only with Recalbox <mark>9.2.3</mark>, Raspberry Pi 3 B+.  
+  Tested only with Recalbox 9.2.3 and 10.0, Raspberry Pi 3 B+.  
   Should be accessible by its hostname, like `recalbox.local` for example.  
   > Its API ports (80 and 81) and UDP ports (1337 and 55355) should be accessible in the local network (enabled by default).
 
 
 - You should have a `Home Assistant`.  
-  Tested on Home Assistant <mark>2026.1</mark>, <mark>2026.2</mark>, on Raspberry Pi 3 B+.  
+  Tested on Home Assistant 2026.1, 2026.2, 2026.2.1, on Raspberry Pi 3 B+.  
   By default, It should be accessible in the same network, at `homeassistant.local`
