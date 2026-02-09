@@ -1,4 +1,4 @@
-## Recalbox
+## On Recalbox
    
    - Copy the script `Recalbox/userscripts/home_assistant_notifier.sh` in the `userscripts` Recalbox folder. Optimized since v1.3.1.
      
@@ -6,7 +6,7 @@
        change the "HOME_ASSISTANT_DOMAIN" variable on top of the script.
 
 
-## Home Assistant
+## On Home Assistant
    
    - If not installed yet, [install HACS](https://www.hacs.xyz/docs/use/download/download/)
    
