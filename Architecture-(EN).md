@@ -1,5 +1,3 @@
-## Architecture
-
 ![](https://github.com/recalbox/RecalboxHomeAssistant/blob/master/docs/RecalboxHomeAssistantArchitecture.png?raw=true)
 
 ### Recalbox to Home Assistant
