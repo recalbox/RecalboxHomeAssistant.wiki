@@ -1,5 +1,4 @@
-
-1. **Recalbox**
+## Recalbox
    
    - Copy the script `Recalbox/userscripts/home_assistant_notifier.sh` in the `userscripts` Recalbox folder. Optimized since v1.3.1.
      
@@ -7,7 +6,7 @@
        change the "HOME_ASSISTANT_DOMAIN" variable on top of the script.
 
 
-2. **Home Assistant**
+## Home Assistant
    
    - If not installed yet, [install HACS](https://www.hacs.xyz/docs/use/download/download/)
    
@@ -26,7 +25,7 @@
      You will be asked for Host/IP of your Recalbox (the default host is "recalbox.local"), and ports can be changed if needed.
      If you can, have your Recalbox ON, and then let the "Test connection" checkbox checked to test host and ports.  
      
-     ![](docs/DeviceIntegrationSelectAndConfig.png)
+     ![](https://github.com/recalbox/RecalboxHomeAssistant/blob/master/docs/DeviceIntegrationSelectAndConfig.png?raw=true)
 
      > You can use as many Recalbox as you want in your Network.  
        Depending on the infrastructure, if you have dynamic IP address, please use Hostnames,
