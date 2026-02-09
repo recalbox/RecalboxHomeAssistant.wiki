@@ -1,1 +1,1 @@
-[Recalbox global wiki](https://wiki.recalbox.com/)
+[Recalbox main wiki : https://wiki.recalbox.com/](https://wiki.recalbox.com/)
