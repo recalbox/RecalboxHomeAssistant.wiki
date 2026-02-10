@@ -1,4 +1,8 @@
 ## On Recalbox
+
+   > - It is **required** only until version v1.6.2.  
+   > - Since version v1.6.3, this script is not mandatory, but recommanded. If the script is running, it will send data to Home Assistant in real time. If not, then Home Assistant will refresh data every 30 seconds.
+
    
    - Copy the script `Recalbox/userscripts/home_assistant_notifier.sh` in the `userscripts` Recalbox folder. Optimized since v1.3.1.
      
