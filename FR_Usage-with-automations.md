@@ -3,7 +3,7 @@
 
 ## Exemples
 
-### Notification Push notification quand un jeu est lancé
+### Notification Push quand un jeu est lancé
 
 Vous pouvez créer des automatisations, lancées sur un événements tels que le changement d'un attribut jeu (lancement d'un jeu).  
 Si cela vous intéresse, copiez (et adaptez) le contenu de [recalbox_automations.yaml](https://github.com/recalbox/RecalboxHomeAssistant/blob/master/Home%20Assistant/automations/recalbox_automations.yaml) dans une nouvelle Automatisation ("..." > "Editer le yaml") :   
