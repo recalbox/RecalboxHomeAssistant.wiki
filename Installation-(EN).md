@@ -31,4 +31,5 @@
        Depending on the infrastructure, if you have dynamic IP address, please use Hostnames,
        not IP address, as it could change later.
        
+   - You're now ready to [add your Recalbox to your Dashboard !](Usage-on-Lovelace-Dashboard-(EN))
       
