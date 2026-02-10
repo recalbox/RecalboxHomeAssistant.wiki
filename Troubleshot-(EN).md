@@ -1,3 +1,4 @@
+## Scripts
 
 ### `CRLF` / `LF` run script issue 
 
@@ -17,6 +18,9 @@ git keeps the "LF" as it was in the file, without changing it.
 Also, make sure that you are using the latest script version.
 If your script version is too old, a message will be shown in your Recalbox Card.
 
+
+
+## Network
 
 ### IP v6
 
