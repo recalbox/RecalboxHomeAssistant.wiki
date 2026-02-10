@@ -1,3 +1,11 @@
+## Manual dashboard
+
+Vous pouvez composer l'écran qui vous convient avec les entités de Recalbox,
+grâce au switch, le nom du jeu, du système, et l'image.
+
+
+## Carte Recalbox
+
 Vous pouvez ajouter une carte Recalbox à votre tableau de bord Home Assistant, pour afficher le status de la Recalbox, des jeux, l'image du jeu, etc.  
 L'affichage s'actualise en temps réel.
 
@@ -15,3 +23,4 @@ Exemple : tous les boutons visibles, alerte de mises à jour activées, afficher
 Vous pouvez utiliser les boutons pour envoyer des commandes à votre Recalbox,
 mais vous pouvez aussi [intéragir avec Assists sur votre Home Assistant](FR_Usage-with-Assist),
 ou [créer des automatisations](FR_Usage-with-Automations)
+

@@ -1,3 +1,10 @@
+## Manual dashboard
+
+You can use the Recalbox entities with the switch, game name, system, and picture to make your own layout.
+
+
+## Recalbox card
+
 You can add a Recalbox card to your Home Assistant dashboard, in order to display the Recalbox status, game info, picture, etc.  
 It will be refreshed in real time.
 
@@ -14,3 +21,5 @@ Example : all buttons shown, update alert shown, genre shown, but Rom path hidde
 
 You can use buttons to send actions to Recalbox, but you can also [interact with your Home Assistant using Assist](EN_Usage-with-Assist),
 or [creating automations](EN_Usage-with-Automations)
+
+
