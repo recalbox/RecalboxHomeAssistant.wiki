@@ -10,11 +10,6 @@
 Examples :
   - "What's the current game on Recalbox?"
   - "Which game is running on the Recalbox?"
-  - "Quel est le jeu en cours [sur recalbox]"
-  - "A quoi je joue [sur recalbox]"
-  - "Qu'est-ce qui tourne sur la recalbox"
-  - "Quel jeu est lancé [sur recalbox]"
-  - "Quel est le jeu lancé [sur recalbox]"
 
 ![](https://github.com/recalbox/RecalboxHomeAssistant/blob/master/docs/currentGameAssist.png?raw=true)
 
@@ -26,11 +21,6 @@ Examples :
   - "Run Final Fantasy on Playstation"
   - "Start Mario on Nintendo 64 on Recalbox"
   - "Play Mario on Nintendo 64 on Recalbox"
-  - "Recalbox lance Pokemon Jaune sur Game Boy"
-  - "Recalbox lance Mario 64 sur nintendo 64"
-  - "Joue à Mario 64 sur la Nintendo 64 sur Recalbox"
-  - "Lance Mario 64 sur la Nintendo 64"
-  - "Lance Sonic 1 sur megadrive"
 
   ![](https://github.com/recalbox/RecalboxHomeAssistant/blob/master/docs/launchGame.png?raw=true)
 
@@ -44,7 +34,6 @@ Examples :
 Examples :
   - "Quit the current game"
   - "Stop the game on Recalbox"
-  - "Arrête le jeu en cours sur Recalbox"
 
 
 
@@ -54,7 +43,6 @@ Examples :
 Examples :
   - "Pause the current game"
   - "Resume the game on Recalbox"
-  - "Mets le jeu en pause"
 
 
 #### Take a screenshot
@@ -65,8 +53,6 @@ You can also make a screenshot via Assist.
 Examples :
   - "Take a screenshot of the game"
   - "Make a game screen shot"
-  - "Prends une capture d'écran du jeu"
-  - "Fais un screenshot du jeu"
 
 > We try doing the screenshot in two ways :
 > - trying first a UDP command screenshot, which is more integrated
@@ -79,9 +65,6 @@ Examples :
 Examples :
 - "Save the current game"
 - "Save my game state on Recalbox"
-- "Enregistre la partie en cours"
-- "Enregistre mon jeu"
-- "Sauvegarde ma partie"
 
 
 #### Load last game state
@@ -89,8 +72,6 @@ Examples :
 Examples :
 - "Load my last game state"
 - "Load the last save"
-- "Recharge ma sauvegarde du jeu"
-- "Recharge la dernière partie"
 
 
 #### Turn OFF recalbox
@@ -101,7 +82,6 @@ Examples :
 
 Examples :
 - "Turn off Recalbox"
-- "Eteins Recalbox"
 
 
 #### Quit Kodi
