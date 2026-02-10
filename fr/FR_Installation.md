@@ -1,8 +1,8 @@
 ## Sur Recalbox
 
 
-> - Ce script est **obligatoire** pour toute version de l'intégration <= v1.6.2.  
-> - Depuis la version v1.6.3, ce script n'est plus obligatoire, mais fortement recommandé. Avec ce script, les données seront remontées à Home Assistant en temps réel. Sinon, Home Assistant ira chercher les données toutes les 30 secondes.
+> Cette étape est **obligatoire** pour toute version de l'intégration <= v1.6.2.  
+> Depuis la version v1.6.3, le script n'est plus obligatoire, mais fortement recommandé. Avec ce script, les données seront remontées à Home Assistant en temps réel. Sinon, Home Assistant ira chercher les données toutes les 30 secondes.
 
 
 - Copiez le script `Recalbox/userscripts/home_assistant_notifier.sh` dans le dossier `userscripts` de la Recalbox. Optimisé depuis la version v1.3.1.
