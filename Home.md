@@ -43,6 +43,6 @@ This repository allows you to integrate Recalbox in your Home Assistant :
 
 
 
-<a href="../Installation-(EN)" style="background-color: #18BCF2; color: white; padding: 10px 20px; border-radius: 32px; text-decoration: none; margin: 16px;">
+<a href="Installation-(EN)" style="background-color: #18BCF2; color: white; padding: 10px 20px; border-radius: 32px; text-decoration: none; margin: 16px;">
 INSTALLATION
 </a>
