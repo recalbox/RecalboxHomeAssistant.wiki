@@ -30,3 +30,6 @@
   > Vous pouvez avoir plusieurs Recalbox sur votre réseau, et dans cette intégration Home Assistant.  
   Selon votre infrastructure, vous aurez probablement des adresses IP dynamiques : veuillez donc utiliser les noms d'hôtes,
   différents, au lieu des adresses IP, puisque celles-ci peuvent changer dans le temps.
+
+
+   - Vous êtes maintenant prêt pour [ajouter votre Recalbox à votre tableau de bord !](FR_Usage-on-Lovelace-Dashboard)
