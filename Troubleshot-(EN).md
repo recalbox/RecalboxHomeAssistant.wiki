@@ -1,4 +1,4 @@
-## Scripts
+## Recalbox script
 
 ### `CRLF` / `LF` run script issue 
 
