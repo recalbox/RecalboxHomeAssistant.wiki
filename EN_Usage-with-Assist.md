@@ -5,7 +5,7 @@
 > Since v0.2.0, a script auto installs the sentences and sentences updates.
 > Check the dashboard custom card to see if the HA needs a restarts to update the sentences.
 
-#### Get current game
+## Get current game
 
 Examples :
   - "What's the current game on Recalbox?"
@@ -14,7 +14,7 @@ Examples :
 ![](https://github.com/recalbox/RecalboxHomeAssistant/blob/master/docs/currentGameAssist.png?raw=true)
 
 
-#### Launch a game
+## Launch a game
 
 Examples :
   - "Launch Sonic 3 on megadrive"
@@ -28,7 +28,7 @@ Examples :
 > Example : Searching for "Pokemon Jaune", can find the rom "Pokemon - Version Jaune - Edition Speciale Pikachu".
 
 
-#### Stop the current game
+## Stop the current game
 
 
 Examples :
@@ -37,7 +37,7 @@ Examples :
 
 
 
-#### Pause/Resume the current game
+## Pause/Resume the current game
 
 
 Examples :
@@ -45,7 +45,7 @@ Examples :
   - "Resume the game on Recalbox"
 
 
-#### Take a screenshot
+## Take a screenshot
 
 You can make a game screenshot, simply pushing the screenshot button on your dashboard.  
 You can also make a screenshot via Assist. 
@@ -60,21 +60,21 @@ Examples :
 >   Note about API : on Recalbox 9.2.3 on Raspberry Pi 3, the screenshots via API are broken (also in the Recalbox Web Manager). That's why I chose UDP first.
 
 
-#### Save current game state
+## Save current game state
 
 Examples :
 - "Save the current game"
 - "Save my game state on Recalbox"
 
 
-#### Load last game state
+## Load last game state
 
 Examples :
 - "Load my last game state"
 - "Load the last save"
 
 
-#### Turn OFF recalbox
+## Turn OFF recalbox
 
 > This uses the Home Assistant intent to turn OFF the Recalbox, recognized as a switch.
 > Please ensure that you give an easy name of your Recalbox Entity, to help
@@ -84,7 +84,7 @@ Examples :
 - "Turn off Recalbox"
 
 
-#### Quit Kodi
+## Quit Kodi
 
 > This uses port 8081 by default. It only works if Kodi is currently running.
 

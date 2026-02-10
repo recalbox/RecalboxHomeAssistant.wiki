@@ -1,6 +1,6 @@
 ![](https://github.com/recalbox/RecalboxHomeAssistant/blob/master/docs/RecalboxHomeAssistantArchitecture.png?raw=true)
 
-### Recalbox vers Home Assistant
+## Recalbox vers Home Assistant
 
 Sur la Recalbox, un script écoute les événements locaux, selon la documentation [Scripts sur événements d'EmulationStation | Recalbox Wiki](https://wiki.recalbox.com/fr/advanced-usage/scripts-on-emulationstation-events) .
 Le script lit les informations nécessaires sur le jeu et la Recalbox, et envoie un message à Home Assistant au format JSON.
@@ -19,7 +19,7 @@ Home Assistant va alors mettre à jour son entité "Recalbox" avec les informati
 > - `scriptVersion` : Version du script d'intégration sh qui tourne sur la Recalbox
 
 
-### Home Assistant vers Recalbox
+## Home Assistant vers Recalbox
 
 Depuis Home Assistant, les ordre sont envoyés à la Recalbox par API et commandes UDP :
 - Commandes d'extinction, redémarrage, ou capture d'écran par API
