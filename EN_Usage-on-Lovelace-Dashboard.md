@@ -12,5 +12,5 @@ Example : all buttons shown, update alert shown, genre shown, but Rom path hidde
 ![](https://github.com/recalbox/RecalboxHomeAssistant/blob/master/docs/example.png?raw=true)
 
 
-You can use buttons to send actions to Recalbox, but you can also [interact with your Home Assistant using Assist](Usage-with-Assist-(EN)),
-or [creating automations](Usage-with-Automations-(EN))
+You can use buttons to send actions to Recalbox, but you can also [interact with your Home Assistant using Assist](EN_Usage-with-Assist),
+or [creating automations](EN_Usage-with-Automations)

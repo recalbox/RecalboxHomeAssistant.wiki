@@ -10,7 +10,7 @@
    
    - If not installed yet, [install HACS](https://www.hacs.xyz/docs/use/download/download/)
    
-   - Install this repository via this button :  
+   - Install this repository via this button :<br/>  
      [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=recalbox&repository=RecalboxHomeAssistant&category=integration)  
      > Or manually, add `https://github.com/recalbox/RecalboxHomeAssistant` as repository, as Integration.
        Press download, and then accept to restart.
@@ -18,7 +18,7 @@
      It will automatically add Recalbox integration to your Home Assistant
      (new "Recalbox" Integration will be available after restart in the Devices & Service menu).
     
-   - Add your new Recalbox with this button  
+   - Add your new Recalbox with this button :<br/>  
      [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=recalbox)  
      > Or, manually, go to Devices & Services menu, "+ add integration", and search for "Recalbox".  
      
@@ -31,5 +31,5 @@
        Depending on the infrastructure, if you have dynamic IP address, please use Hostnames,
        not IP address, as it could change later.
        
-   - You're now ready to [add your Recalbox to your Dashboard !](Usage-on-Lovelace-Dashboard-(EN))
+   - You're now ready to [add your Recalbox to your Dashboard !](EN_Usage-on-Lovelace-Dashboard)
       

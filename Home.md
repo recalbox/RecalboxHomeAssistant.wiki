@@ -1,6 +1,8 @@
 
 <img src="https://github.com/recalbox/RecalboxHomeAssistant/blob/master/logo.png?raw=true" height="196px">
 
+[ 🇫🇷 Version Française ici ](FR_Home.md)
+
 ## Introduction
 
 This repository allows you to integrate Recalbox in your Home Assistant :
