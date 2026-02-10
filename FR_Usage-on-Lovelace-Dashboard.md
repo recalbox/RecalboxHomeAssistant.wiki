@@ -1,4 +1,4 @@
-## Manual dashboard
+## Dashboard manuel
 
 Vous pouvez composer l'écran qui vous convient avec les entités de Recalbox,
 grâce au switch, le nom du jeu, du système, et l'image.
