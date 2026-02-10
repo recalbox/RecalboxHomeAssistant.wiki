@@ -40,3 +40,9 @@ This repository allows you to integrate Recalbox in your Home Assistant :
 - You should have a `Home Assistant`.  
   Tested on Home Assistant 2026.1, 2026.2, 2026.2.1, on Raspberry Pi 3 B+.  
   By default, It should be accessible in the same network, at `homeassistant.local`
+
+
+
+<a href="../Installation-(EN)" style="background-color: #18BCF2; color: white; padding: 10px 20px; border-radius: 32px; text-decoration: none; margin: 16px;">
+INSTALLATION
+</a>
