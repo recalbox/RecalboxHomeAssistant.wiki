@@ -22,6 +22,6 @@ Example : all buttons shown, update alert shown, genre shown, but Rom path hidde
 You can use buttons to send actions to Recalbox, but you can also :
 - [interact with your Home Assistant using Assist](EN_Usage-with-Assist)
 - [creating automations according to current state/game](EN_Usage-with-Automations)
-- or see other [advanced dashboards cards/usage](EN_Usage-on-Lovelace-Dashboard-Advanced.md)
+- or see other [advanced dashboards cards/usage](EN_Usage-on-Lovelace-Dashboard-Advanced)
 
 
