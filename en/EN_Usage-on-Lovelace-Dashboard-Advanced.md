@@ -76,6 +76,7 @@ entities:
           return res.join(" ");
         });
       }
+    textposition: inside
     hovertemplate: <b>%{x}</b><br>%{text}<extra></extra>
 layout:
   height: 450
