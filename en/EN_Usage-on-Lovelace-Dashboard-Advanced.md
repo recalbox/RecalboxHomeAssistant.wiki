@@ -136,13 +136,11 @@ entities:
           // On cumule ici : si le jeu existe déjà, on ajoute la durée
           durations[currentValue] = (durations[currentValue] || 0) + duration;
         }
-        vars.durationsData = durations;
-      }
-    labels: $ex Object.keys(vars.durationsData)
-    values: $ex Object.values(vars.durationsData)
-    text: |
-      $ex {
-        return Object.values(vars.durationsData).map(totalSec => {
+        vars.durationsData = durations;// Initialiser le tableau pull si ce n'est pas déjà fait
+        if (!vars.pullArray) {
+           vars.pullArray = Object.keys(durations).map(() => 0);
+        }
+        vars.durationToText = totalSec => {
           let h = Math.floor(totalSec / 3600);
           let m = Math.floor((totalSec % 3600) / 60);
           let s = Math.floor(totalSec % 60);
@@ -152,23 +150,56 @@ entities:
           if (m > 0) res.push(m + "m");
           if (s > 0 || res.length === 0) res.push(s + "s");
           return res.join(" ");
-        });
+        }
+        vars.totalDurationText = vars.durationToText(Object.values(durations).reduce((acc, val) => acc + val, 0));
+        vars.hoverEvent = (event) => {
+          console.log("event:", event);
+          const index = event.points[0].i;
+          vars.pullArray = vars.pullArray.map((v, i) => (i === index && v==0.0) ? 0.2 : 0.0);
+          console.log("vars.pullArray is now:", vars.pullArray);
+        }
+        vars.unhoverEvent = (event) => {
+          console.log("event:", event);
+          vars.pullArray = vars.pullArray.map(_ => 0.0);
+          console.log("vars.pullArray is now:", vars.pullArray);
+        }
       }
+    labels: $ex Object.keys(vars.durationsData)
+    values: $ex Object.values(vars.durationsData)
+    pull: $ex vars.pullArray
+    text: $ex Object.values(vars.durationsData).map(vars.durationToText)
     hovertemplate: <b>%{label}</b><br>%{text}<extra></extra>
     textinfo: label+text
     textposition: inside
     automargin: true
+    insidetextorientation: auto
+    on_click: $ex vars.hoverEvent
 layout:
   height: 600
+  staticPlot: false
+  hovermode: closest
+  transition:
+    duration: 400
+    easing: cubic-in-out
   legend:
     visible: true
-    y: -1
+    "y": -1
     itemclick: false
     itemdoubleclick: false
   margin:
     t: 20
     b: 0
     l: 20
+  annotations:
+    - text: $ex vars.totalDurationText
+      captureevents: false
+      showarrow: false
+      x: 0.5
+      "y": 0.5
+      xref: paper
+      yref: paper
+      font:
+        size: 14
 
 ```
 
