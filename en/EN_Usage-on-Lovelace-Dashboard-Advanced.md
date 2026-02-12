@@ -87,6 +87,7 @@ layout:
     autorange: true
     categoryorder: total descending
     showgrid: false
+    tickangle: 90
   yaxis:
     title: Durée (minutes)
     rangemode: tozero
