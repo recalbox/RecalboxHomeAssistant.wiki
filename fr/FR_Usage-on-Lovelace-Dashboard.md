@@ -21,6 +21,11 @@ Exemple : tous les boutons visibles, alerte de mises à jour activées, afficher
 
 
 Vous pouvez utiliser les boutons pour envoyer des commandes à votre Recalbox,
-mais vous pouvez aussi [intéragir avec Assists sur votre Home Assistant](FR_Usage-with-Assist),
-ou [créer des automatisations](FR_Usage-with-Automations)
+mais vous pouvez aussi :
+- [intéragir avec Assists sur votre Home Assistant](FR_Usage-with-Assist)
+- [créer des automatisations selon les événements de votre Recalbox](FR_Usage-with-Automations)
+- ou voir des [utilisations avancées du dashboard](FR_Usage-on-Lovelace-Dashboard-Advanced)
+
+
+
 
