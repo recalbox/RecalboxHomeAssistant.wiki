@@ -105,6 +105,8 @@ config:
 
 Si vous avez plusieurs Recalbox, mettez l'entité jeu de chacune, pour voir un bar chart cumulé sur les jeux en commun.
 
+<img src="https://github.com/recalbox/RecalboxHomeAssistant/blob/master/docs/StatisticsDurationsStack.png" width="300px"/>
+
 Comme illustré, vous pouvez aussi désigner l'entité System (`entity`) pour voir les durées d'utilisation des
 consoles (pensez alors à changer le titre `title`), ou l'adapter pour ne pas mesurer les durées,
 mais compter les lancements.

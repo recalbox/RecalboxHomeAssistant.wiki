@@ -103,4 +103,6 @@ config:
 If you have more than one Recalbox, set each useful entity, thet will be displayed as stacks if the same
 game have been played on different Recalboxes.
 
+<img src="https://github.com/recalbox/RecalboxHomeAssistant/blob/master/docs/StatisticsDurationsStack.png" width="300px"/>
+
 Other examples are available to display stats on system usage (use the console `entity`, and change the `title`).
