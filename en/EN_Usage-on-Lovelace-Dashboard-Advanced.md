@@ -43,7 +43,7 @@ Then, go to your dashboard and create a new card, and edit it in yaml mode with 
 ```yaml
 type: custom:plotly-graph
 hours_to_show: 1d
-title: Durée d'utilisation des jeux (dernières 24h)
+title: Games playing duration (last 24h)
 entities:
   - entity: sensor.game_2
     type: bar
@@ -52,11 +52,11 @@ entities:
         // https://github.com/dbuezas/lovelace-plotly-graph-card?tab=readme-ov-file#sharing-data-across-functions
         let durations = {};
         for (let i = 0; i < ys.length - 1; i++) {
-          let game = ys[i];
-          if (!game || ['unavailable', 'unknown', 'idle'].includes(game.toLowerCase())) continue;
+          let currentValue = ys[i];
+          if (!currentValue || ['unavailable', 'unknown', 'idle'].includes(currentValue.toLowerCase())) continue;
           let duration = (xs[i+1] - xs[i]) / (1000);
           // On cumule ici : si le jeu existe déjà, on ajoute la durée
-          durations[game] = (durations[game] || 0) + duration;
+          durations[currentValue] = (durations[currentValue] || 0) + duration;
         }
         vars.durationsData = durations;
       }
@@ -95,6 +95,7 @@ layout:
     visible: false
 config:
   scrollZoom: false
+
 ```
 
-Other examples are available to display stats on system usage (use the console entity, and change the title).
+Other examples are available to display stats on system usage (use the console `entity`, and change the `title`).

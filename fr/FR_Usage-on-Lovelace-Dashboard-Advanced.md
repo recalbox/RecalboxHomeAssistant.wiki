@@ -55,11 +55,11 @@ entities:
         // https://github.com/dbuezas/lovelace-plotly-graph-card?tab=readme-ov-file#sharing-data-across-functions
         let durations = {};
         for (let i = 0; i < ys.length - 1; i++) {
-          let game = ys[i];
-          if (!game || ['unavailable', 'unknown', 'idle'].includes(game.toLowerCase())) continue;
+          let currentValue = ys[i];
+          if (!currentValue || ['unavailable', 'unknown', 'idle'].includes(currentValue.toLowerCase())) continue;
           let duration = (xs[i+1] - xs[i]) / (1000);
           // On cumule ici : si le jeu existe déjà, on ajoute la durée
-          durations[game] = (durations[game] || 0) + duration;
+          durations[currentValue] = (durations[currentValue] || 0) + duration;
         }
         vars.durationsData = durations;
       }
@@ -98,7 +98,9 @@ layout:
     visible: false
 config:
   scrollZoom: false
+
 ```
 
-Comme illustré, vous pouvez aussi désigner l'entité System pour voir les durées d'utilisation des
-consoles, ou d'adapter pour ne pas mesurer les durées, mais compter les lancements.
+Comme illustré, vous pouvez aussi désigner l'entité System (`entity`) pour voir les durées d'utilisation des
+consoles (pensez alors à changer le titre `title`), ou l'adapter pour ne pas mesurer les durées,
+mais compter les lancements.
