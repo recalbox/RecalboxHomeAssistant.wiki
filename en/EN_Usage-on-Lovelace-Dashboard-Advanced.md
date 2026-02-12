@@ -79,6 +79,7 @@ entities:
     hovertemplate: <b>%{x}</b><br>%{text}<extra></extra>
 layout:
   height: 450
+  barmode: stack
   margin:
     b: 200
     l: 30
@@ -98,5 +99,8 @@ config:
   scrollZoom: false
 
 ```
+
+If you have more than one Recalbox, set each useful entity, thet will be displayed as stacks if the same
+game have been played on different Recalboxes.
 
 Other examples are available to display stats on system usage (use the console `entity`, and change the `title`).
