@@ -106,3 +106,81 @@ game have been played on different Recalboxes.
 <img src="https://github.com/recalbox/RecalboxHomeAssistant/blob/master/docs/StatisticsDurationsStack.png" width="300px"/>
 
 Other examples are available to display stats on system usage (use the console `entity`, and change the `title`).
+
+
+
+
+### Games playing duration pie chart
+
+![](https://github.com/recalbox/RecalboxHomeAssistant/blob/master/docs/StatisticsDurationsPie.png)
+
+If you prefer pie chart instead of a bar chart, use this yaml :
+
+
+```yaml
+type: custom:plotly-graph
+hours_to_show: 1d
+title: Games playing duration (last 24h)
+entities:
+  - entity: sensor.game_2
+    type: pie # https://plotly.com/javascript/pie-charts/
+    hole: 0.35
+    computeDurationsData: |
+      $ex {
+        // https://github.com/dbuezas/lovelace-plotly-graph-card?tab=readme-ov-file#sharing-data-across-functions
+        let durations = {};
+        for (let i = 0; i < ys.length - 1; i++) {
+          let currentValue = ys[i];
+          if (!currentValue || ['unavailable', 'unknown', 'idle'].includes(currentValue.toLowerCase())) continue;
+          let duration = (xs[i+1] - xs[i]) / (1000);
+          // On cumule ici : si le jeu existe déjà, on ajoute la durée
+          durations[currentValue] = (durations[currentValue] || 0) + duration;
+        }
+        vars.durationsData = durations;
+      }
+    labels: $ex Object.keys(vars.durationsData)
+    values: $ex Object.values(vars.durationsData)
+    text: |
+      $ex {
+        return Object.values(vars.durationsData).map(totalSec => {
+          let h = Math.floor(totalSec / 3600);
+          let m = Math.floor((totalSec % 3600) / 60);
+          let s = Math.floor(totalSec % 60);
+          
+          let res = [];
+          if (h > 0) res.push(h + "h");
+          if (m > 0) res.push(m + "m");
+          if (s > 0 || res.length === 0) res.push(s + "s");
+          return res.join(" ");
+        });
+      }
+    hovertemplate: <b>%{label}</b><br>%{text}<extra></extra>
+    textinfo: label+text
+    textposition: inside
+    automargin: true
+layout:
+  height: 450
+  showlegend: false
+  margin:
+    t: 20
+    b: 20
+    l: 20
+  xaxis:
+    type: category
+    autorange: true
+    categoryorder: total descending
+    showgrid: false
+    autotickangles:
+      - 0
+      - 90
+  yaxis:
+    title: Durée (minutes)
+    rangemode: tozero
+    fixedrange: true
+    showgrid: false
+    visible: false
+config:
+  scrollZoom: false
+
+```
+
