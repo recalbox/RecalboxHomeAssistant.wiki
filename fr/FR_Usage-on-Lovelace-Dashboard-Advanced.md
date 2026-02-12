@@ -127,8 +127,8 @@ hours_to_show: 1d
 title: Durée d'utilisation des jeux (dernières 24h)
 entities:
   - entity: sensor.game_2
-    type: pie # https://plotly.com/javascript/pie-charts/
-    hole: 0.35
+    type: pie
+    hole: 0.4
     computeDurationsData: |
       $ex {
         // https://github.com/dbuezas/lovelace-plotly-graph-card?tab=readme-ov-file#sharing-data-across-functions
@@ -150,7 +150,7 @@ entities:
           let h = Math.floor(totalSec / 3600);
           let m = Math.floor((totalSec % 3600) / 60);
           let s = Math.floor(totalSec % 60);
-          
+
           let res = [];
           if (h > 0) res.push(h + "h");
           if (m > 0) res.push(m + "m");
@@ -163,27 +163,16 @@ entities:
     textposition: inside
     automargin: true
 layout:
-  height: 450
-  showlegend: false
+  height: 600
+  legend:
+    visible: true
+    y: -1
+    itemclick: false
+    itemdoubleclick: false
   margin:
     t: 20
-    b: 20
+    b: 0
     l: 20
-  xaxis:
-    type: category
-    autorange: true
-    categoryorder: total descending
-    showgrid: false
-    autotickangles:
-      - 0
-      - 90
-  yaxis:
-    title: Durée (minutes)
-    rangemode: tozero
-    fixedrange: true
-    showgrid: false
-    visible: false
-config:
-  scrollZoom: false
+
 
 ```
