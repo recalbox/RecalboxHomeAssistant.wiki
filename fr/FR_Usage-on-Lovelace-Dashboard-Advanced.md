@@ -45,13 +45,14 @@ et éditez le yaml avec ce contenu (adaptez votre entité dans "sensor....", et 
 
 ```yaml
 type: custom:plotly-graph
-hours_to_show: 24
+hours_to_show: 1d
 title: Durée des jeux (dernières 24h)
 entities:
   - entity: sensor.game_2
     type: bar
     x: |
       $ex {
+        // https://github.com/dbuezas/lovelace-plotly-graph-card
         let durations = {};
         for (let i = 0; i < ys.length - 1; i++) {
           let game = ys[i];
@@ -73,10 +74,34 @@ entities:
         }
         return Object.values(durations); // Renvoie les minutes cumulées
       }
+    text: |
+      $ex {
+        let durations = {};
+        for (let i = 0; i < ys.length - 1; i++) {
+          let game = ys[i];
+          if (!game || ['unavailable', 'unknown', 'idle'].includes(game.toLowerCase())) continue;
+          let duration = (xs[i+1] - xs[i]) / 1000; // on travaille en secondes ici
+          durations[game] = (durations[game] || 0) + duration;
+        }
+
+        return Object.values(durations).map(totalSec => {
+          let h = Math.floor(totalSec / 3600);
+          let m = Math.floor((totalSec % 3600) / 60);
+          let s = Math.floor(totalSec % 60);
+
+          let res = [];
+          if (h > 0) res.push(h + "h");
+          if (m > 0) res.push(m + "m");
+          if (s > 0 || res.length === 0) res.push(s + "s");
+          return res.join(" ");
+        });
+      }
+    hovertemplate: <b>%{x}</b><br>%{text}<extra></extra>
 layout:
   height: 450
   margin:
     b: 200
+    l: 30
   xaxis:
     type: category
     autorange: true
@@ -86,6 +111,10 @@ layout:
     title: Durée (minutes)
     rangemode: tozero
     fixedrange: true
+    showgrid: false
+    visible: false
+config:
+  scrollZoom: false
 ```
 
 Comme illustré, vous pouvez aussi désigner l'entité System pour voir les durées d'utilisation des
