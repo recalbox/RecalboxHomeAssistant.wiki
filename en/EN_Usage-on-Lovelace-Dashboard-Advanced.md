@@ -43,45 +43,28 @@ Then, go to your dashboard and create a new card, and edit it in yaml mode with 
 ```yaml
 type: custom:plotly-graph
 hours_to_show: 1d
-title: Games playing duration (last 24h)
+title: Durée d'utilisation des jeux (dernières 24h)
 entities:
   - entity: sensor.game_2
     type: bar
-    x: |
+    computeDurationsData: |
       $ex {
-        // https://github.com/dbuezas/lovelace-plotly-graph-card
+        // https://github.com/dbuezas/lovelace-plotly-graph-card?tab=readme-ov-file#sharing-data-across-functions
         let durations = {};
         for (let i = 0; i < ys.length - 1; i++) {
           let game = ys[i];
           if (!game || ['unavailable', 'unknown', 'idle'].includes(game.toLowerCase())) continue;
-          let duration = (xs[i+1] - xs[i]) / (1000 * 60);
+          let duration = (xs[i+1] - xs[i]) / (1000);
           // On cumule ici : si le jeu existe déjà, on ajoute la durée
           durations[game] = (durations[game] || 0) + duration;
         }
-        return Object.keys(durations); // Renvoie les noms des jeux
+        vars.durationsData = durations;
       }
-    "y": |
-      $ex {
-        let durations = {};
-        for (let i = 0; i < ys.length - 1; i++) {
-          let game = ys[i];
-          if (!game || ['unavailable', 'unknown', 'idle'].includes(game.toLowerCase())) continue;
-          let duration = (xs[i+1] - xs[i]) / (1000 * 60);
-          durations[game] = (durations[game] || 0) + duration;
-        }
-        return Object.values(durations); // Renvoie les minutes cumulées
-      }
+    x: $ex Object.keys(vars.durationsData)
+    y: $ex Object.values(vars.durationsData)
     text: |
       $ex {
-        let durations = {};
-        for (let i = 0; i < ys.length - 1; i++) {
-          let game = ys[i];
-          if (!game || ['unavailable', 'unknown', 'idle'].includes(game.toLowerCase())) continue;
-          let duration = (xs[i+1] - xs[i]) / 1000; // on travaille en secondes ici
-          durations[game] = (durations[game] || 0) + duration;
-        }
-
-        return Object.values(durations).map(totalSec => {
+        return Object.values(vars.durationsData).map(totalSec => {
           let h = Math.floor(totalSec / 3600);
           let m = Math.floor((totalSec % 3600) / 60);
           let s = Math.floor(totalSec % 60);
