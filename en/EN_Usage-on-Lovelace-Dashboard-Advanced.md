@@ -1,6 +1,8 @@
 ## Advanced usage of dashboard
 
-### Usage/history chart
+### Usage/history timeline chart
+
+![](https://github.com/recalbox/RecalboxHomeAssistant/blob/master/docs/StatisticsTimeline.png)
 
 If your Home Assistant uses the state history, then you can display the history of changes of
 your Recalbox status, game, and system. You can then check which games or systems are the most
@@ -24,3 +26,64 @@ logarithmic_scale: false
 
 ```
 
+### Games playing duration histogram
+
+![](https://github.com/recalbox/RecalboxHomeAssistant/blob/master/docs/StatisticsDurations.png)
+
+Here, we are using https://github.com/dbuezas/lovelace-plotly-graph-card to display easily
+a chart based on our entities history.
+
+If not installed yet, you'll need to install it on HACS
+
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=dbuezas&repository=lovelace-plotly-graph-card&category=lovelace)
+
+Then, go to your dashboard and create a new card, and edit it in yaml mode with this data (adapt to your entity name "sensor....") :
+
+
+```yaml
+type: custom:plotly-graph
+hours_to_show: 24
+title: Durée des jeux (dernières 24h)
+entities:
+  - entity: sensor.game_2
+    type: bar
+    x: |
+      $ex {
+        let durations = {};
+        for (let i = 0; i < ys.length - 1; i++) {
+          let game = ys[i];
+          if (!game || ['unavailable', 'unknown', 'idle'].includes(game.toLowerCase())) continue;
+          let duration = (xs[i+1] - xs[i]) / (1000 * 60);
+          // On cumule ici : si le jeu existe déjà, on ajoute la durée
+          durations[game] = (durations[game] || 0) + duration;
+        }
+        return Object.keys(durations); // Renvoie les noms des jeux
+      }
+    "y": |
+      $ex {
+        let durations = {};
+        for (let i = 0; i < ys.length - 1; i++) {
+          let game = ys[i];
+          if (!game || ['unavailable', 'unknown', 'idle'].includes(game.toLowerCase())) continue;
+          let duration = (xs[i+1] - xs[i]) / (1000 * 60);
+          durations[game] = (durations[game] || 0) + duration;
+        }
+        return Object.values(durations); // Renvoie les minutes cumulées
+      }
+layout:
+  height: 450
+  margin:
+    b: 200
+  xaxis:
+    type: category
+    autorange: true
+    categoryorder: total descending
+    showgrid: false
+  yaxis:
+    title: Durée (minutes)
+    rangemode: tozero
+    fixedrange: true
+```
+
+Other examples are available to display stats on launch counts,
+or also system usage.
