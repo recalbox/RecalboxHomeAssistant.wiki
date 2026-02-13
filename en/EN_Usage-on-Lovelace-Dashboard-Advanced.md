@@ -26,7 +26,7 @@ logarithmic_scale: false
 
 ```
 
-### Games playing duration histogram
+### Games playing duration, vertical histogram
 
 ![](https://github.com/recalbox/RecalboxHomeAssistant/blob/master/docs/StatisticsDurations.png)
 
@@ -59,12 +59,8 @@ entities:
           durations[currentValue] = (durations[currentValue] || 0) + duration;
         }
         vars.durationsData = durations;
-      }
-    x: $ex Object.keys(vars.durationsData)
-    y: $ex Object.values(vars.durationsData)
-    text: |
-      $ex {
-        return Object.values(vars.durationsData).map(totalSec => {
+
+        vars.durationToText = totalSec => {
           let h = Math.floor(totalSec / 3600);
           let m = Math.floor((totalSec % 3600) / 60);
           let s = Math.floor(totalSec % 60);
@@ -74,13 +70,21 @@ entities:
           if (m > 0) res.push(m + "m");
           if (s > 0 || res.length === 0) res.push(s + "s");
           return res.join(" ");
-        });
+        }
       }
+    x: $ex Object.keys(vars.durationsData)
+    "y": $ex Object.values(vars.durationsData)
+    text: $ex Object.values(vars.durationsData).map(vars.durationToText)
     textposition: inside
     hovertemplate: <b>%{x}</b><br>%{text}<extra></extra>
 layout:
   height: 450
+  staticPlot: true
+  dragmode: false
   barmode: stack
+  transition:
+    duration: 1000
+    easing: cubic-in-out
   margin:
     b: 200
     l: 30
@@ -89,7 +93,9 @@ layout:
     autorange: true
     categoryorder: total descending
     showgrid: false
-    autotickangles: [0,90]
+    autotickangles:
+      - 0
+      - 90
   yaxis:
     title: Durée (minutes)
     rangemode: tozero
@@ -111,6 +117,177 @@ Other examples are available to display stats on system usage (use the console `
 
 
 
+
+### Horizontal histogram versions
+
+#### Align on center
+
+```yaml
+type: custom:plotly-graph
+hours_to_show: 1d
+title: Durée d'utilisation des jeux (dernières 24h)
+entities:
+  - entity: sensor.game_2
+    computeDurationsData: |
+      $ex {
+        // https://github.com/dbuezas/lovelace-plotly-graph-card?tab=readme-ov-file#sharing-data-across-functions
+        let durations = {};
+        for (let i = 0; i < ys.length - 1; i++) {
+          let currentValue = ys[i];
+          if (!currentValue || ['unavailable', 'unknown', 'idle'].includes(currentValue.toLowerCase())) continue;
+          let duration = (xs[i+1] - xs[i]) / (1000);
+          // On cumule ici : si le jeu existe déjà, on ajoute la durée
+          durations[currentValue] = (durations[currentValue] || 0) + duration;
+        }
+        vars.durationsData = durations;
+        console.log('durations:',durations);
+        vars.durationToText = totalSec => {
+          let h = Math.floor(totalSec / 3600);
+          let m = Math.floor((totalSec % 3600) / 60);
+          let s = Math.floor(totalSec % 60);
+          
+          let res = [];
+          if (h > 0) res.push(h + "h");
+          if (m > 0) res.push(m + "m");
+          if (s > 0 || res.length === 0) res.push(s + "s");
+          return res.join(" ");
+        }
+
+        // dimensions calculées
+        vars.calculatedHeight = Object.keys(durations).length * 24 + 50;
+        vars.dynamicMargin = vars.width;
+      }
+    type: bar
+    orientation: h
+    x: $ex Object.values(vars.durationsData)
+    "y": $ex Object.keys(vars.durationsData)
+    text: $ex Object.values(vars.durationsData).map(vars.durationToText)
+    hovertemplate: <b>%{y}</b><br>%{text}<extra></extra>
+layout:
+  height: $ex vars.calculatedHeight
+  staticPlot: true
+  dragmode: false
+  transition:
+    duration: 1000
+    easing: cubic-in-out
+  margin:
+    b: 20
+    l: 30
+    r: 220
+    t: 20
+  xaxis:
+    title: Durée (minutes)
+    rangemode: tozero
+    showgrid: false
+    visible: false
+    autorange: reversed
+    staticPlot: true
+  yaxis:
+    type: category
+    categoryorder: total ascending
+    showgrid: false
+    side: right
+config:
+  scrollZoom: false
+
+```
+
+#### Align to the left
+
+```yaml
+type: custom:plotly-graph
+hours_to_show: 1d
+title: Durée d'utilisation des jeux (dernières 24h)
+entities:
+  - entity: sensor.game_2
+    computeDurationsData: |
+      $ex {
+        // https://github.com/dbuezas/lovelace-plotly-graph-card?tab=readme-ov-file#sharing-data-across-functions
+        let durations = {};
+        for (let i = 0; i < ys.length - 1; i++) {
+          let currentValue = ys[i];
+          if (!currentValue || ['unavailable', 'unknown', 'idle'].includes(currentValue.toLowerCase())) continue;
+          let duration = (xs[i+1] - xs[i]) / (1000);
+          // On cumule ici : si le jeu existe déjà, on ajoute la durée
+          durations[currentValue] = (durations[currentValue] || 0) + duration;
+        }
+        vars.durationsData = durations;
+        console.log('durations:',durations);
+        vars.durationToText = totalSec => {
+          let h = Math.floor(totalSec / 3600);
+          let m = Math.floor((totalSec % 3600) / 60);
+          let s = Math.floor(totalSec % 60);
+          
+          let res = [];
+          if (h > 0) res.push(h + "h");
+          if (m > 0) res.push(m + "m");
+          if (s > 0 || res.length === 0) res.push(s + "s");
+          return res.join(" ");
+        }
+        
+        let keys = Object.keys(durations);
+        // On crée les annotations dynamiquement
+        vars.annotations = keys.map((name, i) => ({
+          text: name,
+          xref: "x",   // Référence à la largeur du graph (0 à 1)
+          yref: "y",       // Référence à la position sur l'axe Y
+          x: durations[name],         // Juste à droite de la zone de tracé (102%)
+          y: name,
+          xanchor: "left",
+          yanchor: "middle",
+          xshift: 10,
+          showarrow: false,
+          font: { size: 12 }
+        }));
+
+        // dimensions calculées
+        vars.calculatedHeight = Object.keys(durations).length * 24 + 50;
+        let cardWidth = hass.states['sensor.game_2']._element ? hass.states['sensor.game_2']._element.clientWidth : 400;
+        console.log("cardWidth:", cardWidth);
+        vars.dynamicMargin = 200;
+      }
+    type: bar
+    orientation: h
+    x: $ex Object.values(vars.durationsData)
+    "y": $ex Object.keys(vars.durationsData)
+    text: $ex Object.values(vars.durationsData).map(vars.durationToText)
+    hovertemplate: <b>%{y}</b><br>%{text}<extra></extra>
+layout:
+  barmode: stack
+  height: $ex vars.calculatedHeight
+  staticPlot: true
+  dragmode: false
+  transition:
+    duration: 1000
+    easing: cubic-in-out
+  margin:
+    b: 20
+    l: 30
+    r: 30
+    t: 20
+  annotations: $ex vars.annotations
+  xaxis:
+    title: Durée (minutes)
+    rangemode: tozero
+    showgrid: false
+    visible: false
+    autorange: true
+    staticPlot: true
+  yaxis:
+    type: category
+    categoryorder: total ascending
+    showgrid: false
+    side: right
+    visible: false
+    fixedrange: true
+config:
+  scrollZoom: false
+
+```
+
+
+
+
 ### Games playing duration pie chart
 
 ![](https://github.com/recalbox/RecalboxHomeAssistant/blob/master/docs/StatisticsDurationsPie.png)
@@ -128,6 +305,8 @@ entities:
     hole: 0.4
     computeDurationsData: |
       $ex {
+        const storageKey = 'plotly_pie_pull_' + getFromConfig("entities.0.entity");
+
         // https://github.com/dbuezas/lovelace-plotly-graph-card?tab=readme-ov-file#sharing-data-across-functions
         let durations = {};
         for (let i = 0; i < ys.length - 1; i++) {
@@ -139,7 +318,8 @@ entities:
         }
         vars.durationsData = durations;// Initialiser le tableau pull si ce n'est pas déjà fait
         if (!vars.pullArray) {
-           vars.pullArray = Object.keys(durations).map(() => 0);
+           vars.pullArray = window[storageKey] || Object.keys(durations).map(() => 0);
+           console.log('Init pull array');
         }
         vars.durationToText = totalSec => {
           let h = Math.floor(totalSec / 3600);
@@ -156,8 +336,21 @@ entities:
         vars.hoverEvent = (event) => {
           console.log("event:", event);
           const index = event.points[0].i;
-          vars.pullArray = vars.pullArray.map((v, i) => (i === index && v==0.0) ? 0.2 : 0.0);
+          vars.pullArray = vars.pullArray.map((v, i) => (i === index && v==0.0) ? 0.1 : 0.0);
+          // persistance
+          window[storageKey] = vars.pullArray;
           console.log("vars.pullArray is now:", vars.pullArray);
+          // "plotly_restyle"
+          let gd = event.event.currentTarget;
+          while (gd && !gd.classList.contains('js-plotly-plot')) {
+            gd = gd.parentElement;
+          }
+          gd.dispatchEvent(new Event('plotly_relayout'));
+          const card = gd.getRootNode().host || gd.closest('plotly-graph') || gd.parentElement;
+          if (card && typeof card.plot === 'function') {
+            console.log("Appel de card.plot()...");
+            card.onRelayout(); 
+          }
         }
         vars.unhoverEvent = (event) => {
           console.log("event:", event);
