@@ -1,13 +1,14 @@
 ## Utilisation avancée du tableau de bord
 
-### Utilisation/historique vue temporelle
-
-![](https://github.com/recalbox/RecalboxHomeAssistant/blob/master/docs/StatisticsTimeline.png)
 
 Si votre Home Assistant persiste l'état de vos entités dans le temps, vous pouvez alors par
 défaut afficher les historiques des états des entités telles que le status ON/OFF de votre
 Recalbox, le jeu en cours, et la console. Vous voyez ainsi sur ce graphique quel jeu/console
 a été lancé, quand, combien de temps...
+
+### Timeline (Utilisation/Historique)
+
+![](https://github.com/recalbox/RecalboxHomeAssistant/blob/master/docs/StatisticsTimeline.png?raw=true)
 
 Pour accéder à cet historique, allez dans le menu Historique depuis le menu principal dans Home Assistant,
 ou créez une carte historique sur le tableau de bord, avec ce yaml comme exemple
@@ -28,95 +29,92 @@ logarithmic_scale: false
 
 ```
 
-### Histogramme vertical des durées de jeux
+---
 
-![](https://github.com/recalbox/RecalboxHomeAssistant/blob/master/docs/StatisticsDurations.png)
+### Histogrammes (Durées de jeux)
 
-Nous utilisons ici l'intégration de https://github.com/dbuezas/lovelace-plotly-graph-card 
+Nous utilisons ici l'intégration de https://github.com/dbuezas/lovelace-plotly-graph-card
 pour afficher des graphiques basés sur l'historique de nos entités.
 
 Si vous ne l'avez pas encore, installez cette intégration de tableau de bord via HACS
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=dbuezas&repository=lovelace-plotly-graph-card&category=lovelace)
 
+
+
+#### Vertical
+
+![](https://github.com/recalbox/RecalboxHomeAssistant/blob/master/docs/StatisticsDurations.png?raw=true)
+
+
 Ensuite, allez dans votre tableau de bord, ajoutez une carte,
 et éditez le yaml avec ce contenu (adaptez votre entité dans "sensor....", et vos textes) :
 
+[Ouvrir le fichier yaml](https://github.com/recalbox/RecalboxHomeAssistant/blob/master/Home%20Assistant/dashboards/plotly_statistics/Plotly_vertical_duration_histogram.yaml)
 
-```yaml
-type: custom:plotly-graph
-hours_to_show: 1d
-title: Durée d'utilisation des jeux (dernières 24h)
-entities:
-  - entity: sensor.game_2
-    type: bar
-    computeDurationsData: |
-      $ex {
-        // https://github.com/dbuezas/lovelace-plotly-graph-card?tab=readme-ov-file#sharing-data-across-functions
-        let durations = {};
-        for (let i = 0; i < ys.length - 1; i++) {
-          let currentValue = ys[i];
-          if (!currentValue || ['unavailable', 'unknown', 'idle'].includes(currentValue.toLowerCase())) continue;
-          let duration = (xs[i+1] - xs[i]) / (1000);
-          // On cumule ici : si le jeu existe déjà, on ajoute la durée
-          durations[currentValue] = (durations[currentValue] || 0) + duration;
-        }
-        vars.durationsData = durations;
 
-        vars.durationToText = totalSec => {
-          let h = Math.floor(totalSec / 3600);
-          let m = Math.floor((totalSec % 3600) / 60);
-          let s = Math.floor(totalSec % 60);
 
-          let res = [];
-          if (h > 0) res.push(h + "h");
-          if (m > 0) res.push(m + "m");
-          if (s > 0 || res.length === 0) res.push(s + "s");
-          return res.join(" ");
-        }
-      }
-    x: $ex Object.keys(vars.durationsData)
-    "y": $ex Object.values(vars.durationsData)
-    text: $ex Object.values(vars.durationsData).map(vars.durationToText)
-    textposition: inside
-    hovertemplate: <b>%{x}</b><br>%{text}<extra></extra>
-layout:
-  height: 450
-  staticPlot: true
-  dragmode: false
-  barmode: stack
-  transition:
-    duration: 1000
-    easing: cubic-in-out
-  margin:
-    b: 200
-    l: 30
-  xaxis:
-    type: category
-    autorange: true
-    categoryorder: total descending
-    showgrid: false
-    autotickangles:
-      - 0
-      - 90
-  yaxis:
-    title: Durée (minutes)
-    rangemode: tozero
-    fixedrange: true
-    showgrid: false
-    visible: false
-config:
-  scrollZoom: false
+##### Stack : cumuler plusieurs Recalbox
 
-```
 
 Si vous avez plusieurs Recalbox, mettez l'entité jeu de chacune, pour voir un bar chart cumulé sur les jeux en commun.
 
-<img src="https://github.com/recalbox/RecalboxHomeAssistant/blob/master/docs/StatisticsDurationsStack.png" width="300px"/>
+<img src="https://github.com/recalbox/RecalboxHomeAssistant/blob/master/docs/StatisticsDurationsStack.png?raw=true" width="300px"/>
+
+
+##### Graphique des durées pour les consoles
 
 Comme illustré, vous pouvez aussi désigner l'entité System (`entity`) pour voir les durées d'utilisation des
 consoles (pensez alors à changer le titre `title`), ou l'adapter pour ne pas mesurer les durées,
 mais compter les lancements.
+
+
+---
+
+#### Horizontal, aligné au center
+
+![](https://github.com/recalbox/RecalboxHomeAssistant/blob/master/docs/StatisticsDurationsHorizontalCenter.png?raw=true)
+
+[Ouvrir le fichier yaml](https://github.com/recalbox/RecalboxHomeAssistant/blob/master/Home%20Assistant/dashboards/plotly_statistics/Plotly_horizontal_duration_histogram_center.yaml)
+
+---
+
+#### Horizontal, aligné à gauche
+
+![](https://github.com/recalbox/RecalboxHomeAssistant/blob/master/docs/StatisticsDurationsHorizontalLeft.png?raw=true)
+
+[Ouvrir le fichier yaml](https://github.com/recalbox/RecalboxHomeAssistant/blob/master/Home%20Assistant/dashboards/plotly_statistics/Plotly_horizontal_duration_histogram_left.yaml)
+
+---
+
+### Camembert (Durées de jeux)
+
+![](https://github.com/recalbox/RecalboxHomeAssistant/blob/master/docs/StatisticsDurationsPie.png?raw=true)
+
+[Ouvrir le fichier yaml](https://github.com/recalbox/RecalboxHomeAssistant/blob/master/Home%20Assistant/dashboards/plotly_statistics/Plotly_donut_duration.yaml)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 ### Histogrammes horizontaux
