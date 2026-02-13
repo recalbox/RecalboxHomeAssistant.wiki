@@ -61,7 +61,7 @@ Exemples :
 - "Fais un screenshot du jeu"
 
 > On essaye de faire la capture de deux moyens :
-> - par une commande UDP, qui est mieux intégrée
+> - par une commande UDP
 > - par un appel à l'API.
 > 
 > Avant la v1.6.5, on faisait d'abord la commande UDP, et en cas d'échec, l'appel à l'API, peu importe le device.  
