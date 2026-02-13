@@ -61,9 +61,13 @@ Exemples :
 - "Fais un screenshot du jeu"
 
 > On essaye de faire la capture de deux moyens :
-> - d'abord par une commande UDP, qui est mieux intégrée
-> - en cas d'échec (mauvais port?), alors on essaye par un appel à l'API.  
-    >   Note à propos de l'API : sur Recalbox 9.2.3 sur Raspberry Pi 3, la capture par l'API donne des images "cassées" (tout comme par le Web Manager Recalbox). C'est pour cela qu'on essaye d'abord la version UDP.
+> - par une commande UDP, qui est mieux intégrée
+> - par un appel à l'API.
+> 
+> Avant la v1.6.5, on faisait d'abord la commande UDP, et en cas d'échec, l'appel à l'API, peu importe le device.  
+> Depuis la v1.6.5, le comportement dépend du hardware détecté :
+> - sur Raspberry Pi 3, d'abord UDP, puis API sinon
+> - sur les autres devices, d'abord API, puis UDP en cas d'échec
 
 
 ## Enregistrer la partie

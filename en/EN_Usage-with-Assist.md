@@ -55,9 +55,13 @@ Examples :
   - "Make a game screen shot"
 
 > We try doing the screenshot in two ways :
-> - trying first a UDP command screenshot, which is more integrated
-> - if fails because of wrong port, then it tries using API.  
->   Note about API : on Recalbox 9.2.3 on Raspberry Pi 3, the screenshots via API are broken (also in the Recalbox Web Manager). That's why I chose UDP first.
+> - a UDP command screenshot
+> - an API call
+>
+> Before v1.6.5, we tried to send the UDP command, and if it failed, then we tried with API, no matter the device.  
+> Since v1.6.5, it depends on the hardware :
+> - if Raspberry Pi 3, we try first via UDP, and else API
+> - on other devices, we try first API, and else UDP
 
 
 ## Save current game state
